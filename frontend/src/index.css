@@ -1,0 +1,66 @@
+@import "tailwindcss";
+
+@theme {
+  --color-base: #ffffff;
+  --color-surface: #f8fafc;
+  --color-dark: #0f172a;
+  --color-dark-surface: #1e293b;
+  --color-primary: #000000;
+  --color-secondary: #64748b;
+  --color-accent: #3b82f6;
+  
+  --font-sans: 'Inter', sans-serif;
+  --font-heading: 'Outfit', sans-serif;
+
+  --shadow-glass: 0 4px 30px rgba(0, 0, 0, 0.1);
+}
+
+@layer base {
+  body {
+    background-color: var(--color-surface);
+    color: var(--color-dark);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    background-image: radial-gradient(circle at top left, #f8fafc, #f1f5f9);
+    min-height: 100vh;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
+    font-weight: 700;
+  }
+}
+
+@layer components {
+  .glass-card {
+    background-color: rgb(255 255 255 / 0.7);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgb(255 255 255 / 0.4);
+    box-shadow: var(--shadow-glass);
+    border-radius: 1rem;
+  }
+  
+  .glass-panel {
+    background-color: rgb(255 255 255 / 0.5);
+    backdrop-filter: blur(24px);
+    border: 1px solid rgb(255 255 255 / 0.5);
+    box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+    border-radius: 0.75rem;
+  }
+}
+
+/* Custom scrollbar for webkit */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent; 
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.5); 
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(100, 116, 139, 0.8); 
+}
