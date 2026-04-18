@@ -66,9 +66,9 @@ export default function DashboardHome() {
     const fetchStats = async () => {
       try {
         const [cust, rep, acc] = await Promise.all([
-          api.get('/customers'),
-          api.get('/repairs'),
-          api.get('/accessories')
+          api.get('customers'),
+          api.get('repairs'),
+          api.get('accessories')
         ]);
         
         // Simple calculation for demo
